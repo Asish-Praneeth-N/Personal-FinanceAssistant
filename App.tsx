@@ -1,12 +1,19 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TextInput, Button, Pressable } from 'react-native';
+import { StyleSheet, 
+  Text, View, TextInput, Button, Pressable, KeyboardAvoidingView, Platform } from 'react-native';
 
 export default function App() {
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+     style={styles.container}>
       <Text style={styles.title}>Sign In</Text>
 
-      <TextInput placeholder="Email" style={styles.input} />
+      <TextInput placeholder="Email" 
+      style={styles.input} 
+      autoFocus 
+      autoCapitalize='none'
+      keyboardType='email-address'
+      autoComplete='email' />
       <TextInput placeholder="Password" style={styles.input} secureTextEntry={true} />
       
 
@@ -18,7 +25,7 @@ export default function App() {
     </Pressable>
 
       <StatusBar style ="auto"   />
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
